@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Часник - Vue.js</title>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+  </head>
+  <body>
+    <div id="app" class="container">
+      <h1>{{ title }}</h1>
+      <p class="subtitle">{{ description }}</p>
+
+      <img v-bind:src="imageSrc" v-bind:alt="title" class="main-image" />
+
+      <div class="content">
+        <h3>Корисні властивості часнику:</h3>
+
+        <ul>
+          <li v-for="(benefit, index) in benefits">✔️ {{ benefit }}</li>
+        </ul>
+
+        <div class="interactive-block">
+          <button v-on:click="addLike">👍 Поставити лайк часнику</button>
+          <p>Кількість лайків: <strong>{{ likes }}</strong></p>
+
+          <p class="computed-message">{{ popularityMessage }}</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="javascript/app.js"></script>
+  </body>
+</html>
